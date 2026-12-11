@@ -4,6 +4,7 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import SiteEffects from "@/components/SiteEffects";
 import PageTransition from "@/components/PageTransition";
+import { defaultOgImage } from "@/lib/seo";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -35,8 +36,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
@@ -52,6 +53,10 @@ export const metadata: Metadata = {
     siteName: "Pluto Cool Technical Services",
     locale: "en_AE",
     type: "website",
+    images: [defaultOgImage],
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 

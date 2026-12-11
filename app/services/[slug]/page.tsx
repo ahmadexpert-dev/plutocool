@@ -9,8 +9,9 @@ import Footer from "@/app/Footer";
 import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import ServiceLinkCard from "@/components/ServiceLinkCard";
-import { phoneLink, whatsappUrl } from "@/lib/contact";
+import { phoneLink, phoneNumberDisplay, whatsappUrl } from "@/lib/contact";
 import { SERVICES, getService } from "@/lib/services";
+import { SITE_NAME, SITE_URL, defaultOgImage } from "@/lib/seo";
 
 // Only the slugs in SERVICES exist; anything else is a 404
 export const dynamicParams = false;
@@ -24,14 +25,22 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const service = getService(slug);
   if (!service) return {};
 
+  // About 150 characters so Google shows it whole, ending with a call to action
+  const description = `${service.summary} Across Dubai, call or WhatsApp ${phoneNumberDisplay}.`;
+  const url = `${SITE_URL}/services/${slug}`;
+
   return {
     title: `${service.title} in Dubai`,
-    description: `${service.tagline} ${service.summary}`,
-    alternates: { canonical: `https://www.plutocool.com/services/${slug}` },
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${service.title} in Dubai | Pluto Cool Technical Services`,
-      description: service.tagline,
-      images: service.hero.src.endsWith(".svg") ? undefined : [service.hero.src],
+      title: `${service.title} in Dubai | ${SITE_NAME}`,
+      description,
+      url,
+      siteName: SITE_NAME,
+      locale: "en_AE",
+      type: "website",
+      images: service.hero.src.endsWith(".svg") ? [defaultOgImage] : [{ url: service.hero.src, alt: service.hero.alt }],
     },
   };
 }
@@ -73,6 +82,15 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         url: `https://www.plutocool.com/services/${slug}`,
         areaServed: { "@type": "City", name: "Dubai" },
         provider: { "@id": "https://www.plutocool.com/#business", name: "Pluto Cool Technical Services" },
+      },
+      {
+        // Matches the visible Home › Services › {title} breadcrumb
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+          { "@type": "ListItem", position: 3, name: title, item: `${SITE_URL}/services/${slug}` },
+        ],
       },
       ...(faqs.length
         ? [

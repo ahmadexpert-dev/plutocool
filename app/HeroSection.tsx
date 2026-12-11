@@ -583,9 +583,9 @@ export default function HeroSection() {
               Dubai Trusted AC Experts
             </p>
             <h1 className='text-3xl font-bold text-white leading-tight drop-shadow-lg'>
-              Cool Air, 
+              AC Repair & Cleaning
               <br />
-              <span className='text-white'>Fast Service.</span>
+              <span className='text-white'>in Dubai.</span>
             </h1>
             <p className='mt-2 text-sm text-white/75 drop-shadow'>Cleaning · Repair · Gas Refill · Installation</p>
             {/* <Button

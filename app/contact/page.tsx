@@ -7,10 +7,23 @@ import NavBar from "@/app/NavBar";
 import Footer from "@/app/Footer";
 import PageBanner from "@/components/PageBanner";
 import { phoneLink, phoneNumberDisplay, whatsappUrl } from "@/lib/contact";
+import { SITE_NAME, SITE_URL, defaultOgImage } from "@/lib/seo";
+
+const description = `Call or WhatsApp Pluto Cool on ${phoneNumberDisplay} for AC repair, cleaning, installation, MEP and painting anywhere in Dubai, 24/7.`;
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  alternates: { canonical: "https://www.plutocool.com/contact" },
+  description,
+  alternates: { canonical: `${SITE_URL}/contact` },
+  openGraph: {
+    title: `Contact Us | ${SITE_NAME}`,
+    description,
+    url: `${SITE_URL}/contact`,
+    siteName: SITE_NAME,
+    locale: "en_AE",
+    type: "website",
+    images: [defaultOgImage],
+  },
 };
 
 export default function ContactPage() {

@@ -9,12 +9,24 @@ import ContactCta from "@/components/ContactCta";
 import Reveal from "@/components/Reveal";
 import ServiceLinkCard from "@/components/ServiceLinkCard";
 import { SERVICES } from "@/lib/services";
+import { SITE_NAME, SITE_URL, defaultOgImage } from "@/lib/seo";
+
+const servicesDescription =
+  "Six services under one roof in Dubai: AC repair, duct & coil cleaning, AC installation, MEP & AMC, painting, and HVAC ducting & VAV.";
 
 export const metadata: Metadata = {
   title: "Our Services",
-  description:
-    "AC repair & maintenance, duct & coil cleaning, MEP services & AMC, AC installation, painting, and HVAC ducting & VAV in Dubai.",
-  alternates: { canonical: "https://www.plutocool.com/services" },
+  description: servicesDescription,
+  alternates: { canonical: `${SITE_URL}/services` },
+  openGraph: {
+    title: `Our Services | ${SITE_NAME}`,
+    description: servicesDescription,
+    url: `${SITE_URL}/services`,
+    siteName: SITE_NAME,
+    locale: "en_AE",
+    type: "website",
+    images: [defaultOgImage],
+  },
 };
 
 export default function ServicesPage() {
