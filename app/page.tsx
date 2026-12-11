@@ -6,28 +6,29 @@ import CardGridSection from "@/components/card-grid-section";
 import AboutSection from "@/components/about-section";
 import BeforeAfterSlider from "@/components/BeforeAfterSlider";
 import ServiceTicker from "@/components/ServiceTicker";
+import { phoneLink } from "@/lib/contact";
+import { SERVICES, serviceHref } from "@/lib/services";
 
 export default function Home() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "HVACBusiness",
+    // LocalBusiness alongside HVACBusiness so every reader recognises the business node
+    "@type": ["LocalBusiness", "HVACBusiness"],
     name: "Pluto Cool Technical Services",
-    image: "https://www.plutocool.com/images/logo.jpg", // Replace with your actual logo/shop image url
+    description:
+      "AC repair & maintenance, duct & coil cleaning, AC installation, MEP services & AMC, painting, and HVAC ducting & VAV in Dubai.",
+    image: "https://www.plutocool.com/company_logo.png",
+    logo: "https://www.plutocool.com/company_logo.png",
     "@id": "https://www.plutocool.com/#business",
     url: "https://www.plutocool.com",
-    telephone: "+971500000000", // Replace with your actual Dubai phone number
+    telephone: phoneLink.replace("tel:", ""),
+    email: "hello@plutocool.com",
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Your Office Street Address", // e.g., "Al Quoz Industrial Area 3"
       addressLocality: "Dubai",
       addressRegion: "Dubai",
       addressCountry: "AE",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: "25.2048", // Replace with your precise coordinates if known
-      longitude: "55.2708",
     },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -35,13 +36,23 @@ export default function Home() {
       opens: "00:00",
       closes: "23:59",
     },
-    sameAs: [
-      "https://www.facebook.com/plutocool", // Add your social links if you have them
-      "https://www.instagram.com/plutocool",
-    ],
+    // sameAs: add the business's real social profile URLs here once they exist
     areaServed: {
       "@type": "AdministrativeArea",
       name: "Dubai",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Services",
+      itemListElement: SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+          url: `https://www.plutocool.com${serviceHref(service.slug)}`,
+        },
+      })),
     },
   };
 

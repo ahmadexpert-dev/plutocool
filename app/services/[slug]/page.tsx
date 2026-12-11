@@ -64,12 +64,29 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: title,
-    description: tagline,
-    serviceType: title,
-    areaServed: { "@type": "City", name: "Dubai" },
-    provider: { "@id": "https://www.plutocool.com/#business", name: "Pluto Cool Technical Services" },
+    "@graph": [
+      {
+        "@type": "Service",
+        name: title,
+        description: tagline,
+        serviceType: title,
+        url: `https://www.plutocool.com/services/${slug}`,
+        areaServed: { "@type": "City", name: "Dubai" },
+        provider: { "@id": "https://www.plutocool.com/#business", name: "Pluto Cool Technical Services" },
+      },
+      ...(faqs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map(({ question, answer }) => ({
+                "@type": "Question",
+                name: question,
+                acceptedAnswer: { "@type": "Answer", text: answer },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   return (
