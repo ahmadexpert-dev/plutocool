@@ -26,14 +26,16 @@ export default function ServicesPage() {
         <main className='relative z-10 flex w-full flex-1 flex-col'>
           {/* ─── Hero ─────────────────────────────────────────────────── */}
           <section className='relative w-full overflow-hidden'>
+            <div className='parallax-layer absolute inset-0 overflow-hidden'>
             <Image
               src='/final_hero_background.png'
               alt='Air-conditioned living room with a view of the Dubai skyline'
               fill
               priority
               sizes='100vw'
-              className='object-cover'
+              className='hero-zoom object-cover'
             />
+            </div>
             <div className='absolute inset-0 bg-sky-900/30' />
             <div className='absolute inset-0 bg-gradient-to-r from-[#0B1626]/95 via-[#0B1626]/70 to-[#0B1626]/10' />
 
@@ -72,7 +74,7 @@ export default function ServicesPage() {
                 </p>
               </Reveal>
 
-              <ul className='grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8'>
+              <ul className='reveal-stagger grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8'>
                 {SERVICES.map((service) => (
                   <li key={service.slug}>
                     <Reveal className='h-full'>

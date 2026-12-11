@@ -32,7 +32,7 @@ export default function ContactPage() {
                   rel='noopener noreferrer'
                   className='group flex h-full flex-col items-center rounded-3xl bg-[#063353] p-10 text-center text-white shadow-[0_8px_30px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(37,211,102,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]'
                 >
-                  <span className='flex size-20 items-center justify-center rounded-full bg-[#25D366] shadow-lg shadow-green-500/30'>
+                  <span className='bob pulse-ring pulse-ring-green flex size-20 items-center justify-center rounded-full bg-[#25D366] shadow-lg shadow-green-500/30'>
                     <Image src='/whatsapp_icon.png' alt='' width={56} height={56} className='size-14' />
                   </span>
                   <span className='mt-6 text-2xl font-bold'>WhatsApp</span>
@@ -50,7 +50,7 @@ export default function ContactPage() {
                   href={phoneLink}
                   className='group flex h-full flex-col items-center rounded-3xl bg-[#063353] p-10 text-center text-white shadow-[0_8px_30px_rgba(0,0,0,0.25)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(14,165,233,0.3)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
                 >
-                  <span className='flex size-20 items-center justify-center rounded-full bg-gradient-to-br from-[#0b7fd1] to-[#12a4e0] shadow-lg shadow-cyan-500/30'>
+                  <span className='bob pulse-ring flex size-20 items-center justify-center rounded-full bg-gradient-to-br from-[#0b7fd1] to-[#12a4e0] shadow-lg shadow-cyan-500/30'>
                     <Phone className='size-9' />
                   </span>
                   <span className='mt-6 text-2xl font-bold'>Call</span>

@@ -6,7 +6,9 @@ import { ChevronRight } from "lucide-react";
 export default function PageBanner({ title, image = "/final_hero_background.png" }: { title: string; image?: string }) {
   return (
     <section className='relative w-full overflow-hidden'>
-      <Image src={image} alt='' fill priority sizes='100vw' className='object-cover' />
+      <div className='parallax-layer absolute inset-0 overflow-hidden'>
+        <Image src={image} alt='' fill priority sizes='100vw' className='hero-zoom object-cover' />
+      </div>
       <div className='absolute inset-0 bg-sky-900/30' />
       <div className='absolute inset-0 bg-gradient-to-r from-[#0B1626]/95 via-[#0B1626]/70 to-[#0B1626]/10' />
 

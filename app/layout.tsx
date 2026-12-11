@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 
 import "./globals.css";
+import SiteEffects from "@/components/SiteEffects";
+import PageTransition from "@/components/PageTransition";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -59,8 +61,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' className={`${manrope.className} antialiased`}>
-      <body className='select-none'>{children}</body>
+    <html lang='en' data-scroll-behavior='smooth' className={`${manrope.className} antialiased`}>
+      <body className='select-none'>
+        {children}
+        <SiteEffects />
+        <PageTransition />
+      </body>
     </html>
   );
 }

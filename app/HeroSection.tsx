@@ -530,14 +530,17 @@ export default function HeroSection() {
           min-h-[70svh] sm:min-h-0 sm:aspect-[1777/885]
         '
       >
-        <Image
-          src='/final_hero_background.png'
-          alt='Man relaxing on a chaise reading a book, cooled by a wall-mounted AC unit, with the Dubai skyline in view'
-          fill
-          priority
-          sizes='100vw'
-          className='object-cover object-[25%_center] sm:object-center absolute inset-0 w-full h-full'
-        />
+        {/* Parallax (drifts down at 0.16x scroll; any gap stays above the viewport) + slow zoom-out */}
+        <div className='parallax-layer absolute inset-0 overflow-hidden'>
+          <Image
+            src='/final_hero_background.png'
+            alt='Man relaxing on a chaise reading a book, cooled by a wall-mounted AC unit, with the Dubai skyline in view'
+            fill
+            priority
+            sizes='100vw'
+            className='hero-zoom object-cover object-[25%_center] sm:object-center'
+          />
+        </div>
 
         {/* Dark overlay */}
         <div className='absolute inset-0 bg-sky-900/30'></div>

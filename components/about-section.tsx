@@ -68,7 +68,11 @@ export default function AboutSection({
       {/* soft cyan glow, echoing the hero's cool-air effect */}
       <div
         aria-hidden
-        className='pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#12a4e0]/10 blur-3xl'
+        className='drift-a pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#12a4e0]/10 blur-3xl'
+      />
+      <div
+        aria-hidden
+        className='drift-b pointer-events-none absolute -right-32 bottom-0 h-[24rem] w-[24rem] rounded-full bg-[#0b7fd1]/10 blur-3xl'
       />
 
       <div className='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
@@ -101,7 +105,7 @@ export default function AboutSection({
                   alt={imageTop.alt}
                   fill
                   sizes='(min-width: 1024px) 22vw, 45vw'
-                  className='object-cover'
+                  className='img-wipe object-cover'
                 />
                 <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16263a]/50 to-transparent' />
               </div>
@@ -112,7 +116,7 @@ export default function AboutSection({
                   alt={imageDown.alt}
                   fill
                   sizes='(min-width: 1024px) 22vw, 45vw'
-                  className='object-cover'
+                  className='img-wipe object-cover'
                 />
                 <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16263a]/50 to-transparent' />
               </div>
@@ -125,7 +129,7 @@ export default function AboutSection({
                 alt={imageTall.alt}
                 fill
                 sizes='(min-width: 1024px) 22vw, 45vw'
-                className='object-cover'
+                className='img-wipe object-cover'
               />
               <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16263a]/50 to-transparent' />
             </div>

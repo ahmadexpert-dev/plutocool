@@ -81,7 +81,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         <main className='relative z-10 flex w-full flex-1 flex-col'>
           {/* ─── Hero ─────────────────────────────────────────────────── */}
           <section className='relative w-full overflow-hidden'>
-            <Image src={hero.src} alt={hero.alt} fill priority sizes='100vw' className='object-cover' />
+            <div className='parallax-layer absolute inset-0 overflow-hidden'>
+              <Image src={hero.src} alt={hero.alt} fill priority sizes='100vw' className='hero-zoom object-cover' />
+            </div>
             <div className='absolute inset-0 bg-sky-900/30' />
             <div className='absolute inset-0 bg-gradient-to-r from-[#0B1626]/95 via-[#0B1626]/75 to-[#0B1626]/20' />
 
@@ -168,14 +170,14 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                           i === 1 ? "mt-12" : ""
                         }`}
                       >
-                        <Image src={img.src} alt={img.alt} fill sizes='(min-width: 1024px) 25vw, 50vw' className='object-cover' />
+                        <Image src={img.src} alt={img.alt} fill sizes='(min-width: 1024px) 25vw, 50vw' className='img-wipe object-cover' />
                         <div className='pointer-events-none absolute inset-0 bg-gradient-to-t from-[#16263a]/40 to-transparent' />
                       </div>
                     ))}
                   </div>
                 ) : (
                   <div className='relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/40 bg-[#16263a] shadow-xl shadow-sky-900/20'>
-                    <Image src={gallery[0].src} alt={gallery[0].alt} fill sizes='(min-width: 1024px) 50vw, 100vw' className='object-cover' />
+                    <Image src={gallery[0].src} alt={gallery[0].alt} fill sizes='(min-width: 1024px) 50vw, 100vw' className='img-wipe object-cover' />
                   </div>
                 )}
               </Reveal>
@@ -184,8 +186,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
           {/* ─── What we cover ───────────────────────────────────────── */}
           <section className='relative w-full overflow-hidden bg-[#16263a] py-20 text-white sm:py-24'>
-            <div aria-hidden className='pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#12a4e0]/10 blur-3xl' />
-            <div aria-hidden className='pointer-events-none absolute -right-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#0b7fd1]/10 blur-3xl' />
+            <div aria-hidden className='drift-a pointer-events-none absolute -left-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#12a4e0]/10 blur-3xl' />
+            <div aria-hidden className='drift-b pointer-events-none absolute -right-40 bottom-0 h-[28rem] w-[28rem] rounded-full bg-[#0b7fd1]/10 blur-3xl' />
 
             <div className='relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
               <Reveal className='mx-auto max-w-3xl text-center'>
@@ -195,7 +197,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </h2>
               </Reveal>
 
-              <ul className='mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
+              <ul className='reveal-stagger mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3'>
                 {features.map(({ title: featureTitle, detail, icon: FeatureIcon }) => (
                   <li key={featureTitle}>
                     <Reveal className='h-full'>
@@ -221,7 +223,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <h2 className={`mt-3 ${gradientHeading}`}>How it works</h2>
               </Reveal>
 
-              <ol className='relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
+              <ol className='reveal-stagger relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
                 {/* connector line on desktop */}
                 <div aria-hidden className='absolute left-0 right-0 top-8 hidden h-px bg-gradient-to-r from-transparent via-sky-500/40 to-transparent lg:block' />
                 {steps.map((step, i) => (
@@ -243,7 +245,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
           {/* ─── When to call / included / not included ──────────────── */}
           <section className='w-full pb-20 sm:pb-24'>
-            <div className='mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-8'>
+            <div className='reveal-stagger mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-3 lg:px-8'>
               <Reveal className='h-full'>
                 <div className='h-full rounded-3xl bg-[#063353] p-7 text-white shadow-[0_8px_30px_rgba(0,0,0,0.25)]'>
                   <h3 className='text-xl font-semibold'>When to call us</h3>
@@ -293,7 +295,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
           {/* ─── FAQs ────────────────────────────────────────────────── */}
           <section className='relative w-full overflow-hidden bg-[#0B1626] py-20 text-white sm:py-24'>
-            <div aria-hidden className='pointer-events-none absolute -right-40 top-10 h-[24rem] w-[24rem] rounded-full bg-[#12a4e0]/10 blur-3xl' />
+            <div aria-hidden className='drift-b pointer-events-none absolute -right-40 top-10 h-[24rem] w-[24rem] rounded-full bg-[#12a4e0]/10 blur-3xl' />
             <div className='relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-5 lg:px-8'>
               <Reveal className='lg:col-span-2'>
                 <Eyebrow dark>FAQs</Eyebrow>
@@ -333,10 +335,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 </Link>
               </Reveal>
 
-              <ul className='mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5'>
+              <ul className='reveal-stagger mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5'>
                 {others.map((s) => (
                   <li key={s.slug}>
-                    <ServiceLinkCard service={s} compact />
+                    <Reveal className='h-full'>
+                      <ServiceLinkCard service={s} compact />
+                    </Reveal>
                   </li>
                 ))}
               </ul>

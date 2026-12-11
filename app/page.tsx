@@ -4,6 +4,8 @@ import DetailedServicesSection from "@/components/DetailedServicesSection";
 import Footer from "./Footer";
 import CardGridSection from "@/components/card-grid-section";
 import AboutSection from "@/components/about-section";
+import BeforeAfterSlider from "@/components/BeforeAfterSlider";
+import ServiceTicker from "@/components/ServiceTicker";
 
 export default function Home() {
   const jsonLd = {
@@ -54,8 +56,10 @@ export default function Home() {
         {/* Main Content Area */}
         <main className='relative flex flex-1 flex-col w-full items-center justify-start z-10'>
           <HeroSection />
+          <ServiceTicker />
           <CardGridSection />
           <DetailedServicesSection />
+          <BeforeAfterSlider src="/deep_clean.png" alt="Technician cleaning an indoor split AC unit" />
           <AboutSection />
         </main>
         <Footer />

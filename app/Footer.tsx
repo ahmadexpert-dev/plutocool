@@ -22,7 +22,7 @@ const YEAR = new Date().getFullYear();
 // ── Component ────────────────────────────────────────────────────────────────
 export default function Footer() {
   return (
-    <footer id='contact' className='w-full bg-[#070e1a] border-t border-white/10 text-white/80'>
+    <footer id='contact' className='relative overflow-hidden w-full bg-[#070e1a] border-t border-white/10 text-white/80'>
       {/* ── Top strip: WhatsApp CTA ─────────────────────────────────────── */}
       <div className='bg-[#0B1626] border-b border-white/10'>
         <div className='mx-auto max-w-6xl px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-4'>
@@ -178,6 +178,10 @@ export default function Footer() {
           <span>Dubai, UAE · Licensed HVAC Contractor</span>
         </div>
       </div>
+      {/* Large faded wordmark behind the bottom of the footer */}
+      <p aria-hidden='true' className='pointer-events-none select-none whitespace-nowrap text-center text-[14vw] font-extrabold leading-[0.8] tracking-tighter text-white/[0.04] -mb-[2vw]'>
+        PLUTO COOL
+      </p>
     </footer>
   );
 }

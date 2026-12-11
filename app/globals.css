@@ -156,3 +156,98 @@ html {
     @apply font-sans;
   }
 }
+/* ── Design effects (motion only; all disabled for reduced-motion users) ── */
+@keyframes hero-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes img-wipe {
+  from { clip-path: inset(100% 0 0 0); transform: scale(1.2); }
+  to { clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--ring, rgba(18, 164, 224, 0.55)); }
+  70%, 100% { box-shadow: 0 0 0 12px rgba(18, 164, 224, 0); }
+}
+@keyframes drift-a { to { transform: translate(-6vw, 4vw) scale(1.08); } }
+@keyframes drift-b { to { transform: translate(5vw, -3vw) scale(1.12); } }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+
+.parallax-layer { translate: 0 var(--py, 0px); will-change: translate; }
+.marquee-track { display: flex; width: max-content; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zoom { animation: hero-zoom 2.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .marquee-track { animation: marquee 40s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+  .pulse-ring-green { --ring: rgba(37, 211, 102, 0.55); }
+  .drift-a { animation: drift-a 18s ease-in-out infinite alternate; }
+  .drift-b { animation: drift-b 22s ease-in-out infinite alternate; }
+  .bob { animation: bob 4s ease-in-out infinite; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Inside .reveal-stagger, each item's <Reveal> starts a little after the previous one */
+    .reveal-stagger > :nth-child(3n + 2) .reveal { animation-range: entry 8% entry 45%; }
+    .reveal-stagger > :nth-child(3n + 3) .reveal { animation-range: entry 16% entry 55%; }
+
+    .img-wipe {
+      animation: img-wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+
+/* ── Page transition (components/PageTransition.tsx) ── */
+@keyframes pt-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes pt-out { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes pt-label { from { transform: translateY(110%); opacity: 0; } }
+@keyframes pt-fade { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pt-rule { from { width: 0; } to { width: 140px; } }
+
+.pt {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #0b1626;
+}
+.pt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(to right, #0b7fd1, #12a4e0);
+}
+.pt-glow {
+  position: absolute;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(18, 164, 224, 0.18), transparent 65%);
+}
+.pt-rule { width: 140px; }
+.pt-in { animation: pt-in 0.35s cubic-bezier(0.76, 0, 0.24, 1) both; }
+.pt-out { animation: pt-out 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both; pointer-events: none; }
+.pt-logo { animation: pt-fade 0.3s ease-out 0.05s both; }
+.pt-label { animation: pt-label 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+.pt-rule { animation: pt-rule 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+.pt-sub { animation: pt-fade 0.35s ease-out 0.18s both; }
+@media (prefers-reduced-motion: reduce) {
+  .pt { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mega-fade { animation: pt-fade 0.35s ease-out both; }
+}
+
+/* Navbar logo revolves continuously like a coin (stays upright) */
+@keyframes logo-revolve {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+.logo-revolve { animation: logo-revolve 4s linear infinite; }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -23,6 +23,56 @@ export default function NavBar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const onServices = pathname.startsWith("/services");
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+
+  // Services mega menu: open on hover/focus, with a short delay before closing
+  const activeIndex = SERVICES.findIndex((s) => pathname === serviceHref(s.slug));
+  const [megaOpen, setMegaOpen] = useState(false);
+  const [preview, setPreview] = useState(Math.max(activeIndex, 0));
+  const closeTimer = useRef<number | undefined>(undefined);
+  const openMega = () => {
+    window.clearTimeout(closeTimer.current);
+    setMegaOpen(true);
+  };
+  const closeMegaSoon = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setMegaOpen(false), 160);
+  };
+  const closeMega = () => {
+    window.clearTimeout(closeTimer.current);
+    setMegaOpen(false);
+    blurActive();
+  };
+  const leaveOnBlur = (e: React.FocusEvent) => {
+    const next = e.relatedTarget as Node | null;
+    const inside = ["services-trigger", "services-mega"].some((id) => document.getElementById(id)?.contains(next));
+    if (!inside) closeMegaSoon();
+  };
+
+  // Close the mega menu whenever the page changes
+  const [megaPath, setMegaPath] = useState(pathname);
+  if (pathname !== megaPath) {
+    setMegaPath(pathname);
+    setMegaOpen(false);
+    if (activeIndex >= 0) setPreview(activeIndex);
+  }
+
+  // Solid background once scrolled; slide away on scroll down, back on scroll up
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 60);
+      if (Math.abs(y - lastY) > 6) {
+        setHidden(y > lastY && y > 240);
+        lastY = y;
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const linkClass = (active: boolean) =>
     `rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-sky-400 ${
@@ -33,7 +83,11 @@ export default function NavBar() {
 
   return (
     // Added semantic header element
-    <header className='sticky top-0 z-50 w-full border-b border-white/15 bg-[#0B1626]/10 backdrop-blur-md shadow-md'>
+    <header
+      className={`sticky top-0 z-50 w-full border-b backdrop-blur-md transition-[background-color,box-shadow,transform,border-color] duration-500 ease-out motion-reduce:transition-none ${
+        scrolled ? "border-sky-900/10 bg-white/80 shadow-lg shadow-sky-900/10" : "border-white/15 bg-[#0B1626]/10 shadow-md"
+      } ${hidden && !menuOpen && !megaOpen ? "-translate-y-full" : "translate-y-0"}`}
+    >
       {/* Added <nav> landmark for accessibility */}
       <nav className='flex items-center justify-between w-full px-4 py-4 lg:px-8' aria-label='Main Navigation'>
         {/* Logo & Brand Section */}
@@ -41,14 +95,14 @@ export default function NavBar() {
           href='/'
           className='flex items-center gap-3 group focus-visible:outline-2 focus-visible:outline-sky-800 rounded-md'
         >
-          <div className='flex gap-3 items-center justify-center'>
+          <div className='flex gap-3 items-center justify-center [perspective:600px]'>
             {/* Fixed: Logo scales proportionally with the text instead of being stuck at a massive 100px */}
             <Image
               src='/company_logo.png'
               alt='Pluto Cool Technical Services Logo'
               width={48}
               height={48}
-              className='w-14 h-12 sm:w-16 sm:h-18 object-contain'
+              className='logo-revolve w-14 h-12 sm:w-16 sm:h-18 object-contain'
               priority
             />
             {/* Smoothed out the text scaling steps */}
@@ -66,54 +120,22 @@ export default function NavBar() {
             </Link>
           </li>
 
-          {/* Services dropdown */}
-          <li className='group relative'>
+          {/* Services — opens the mega menu below the header */}
+          <li id='services-trigger' onMouseEnter={openMega} onMouseLeave={closeMegaSoon}>
             <Link
               href='/services'
-              onClick={blurActive}
+              onClick={closeMega}
+              onFocus={openMega}
+              onBlur={leaveOnBlur}
+              onKeyDown={(e) => e.key === "Escape" && closeMega()}
               className={`${linkClass(onServices)} flex items-center gap-1.5`}
               aria-haspopup='true'
+              aria-expanded={megaOpen}
+              aria-controls='services-mega'
             >
               Services
-              <ChevronDown className='size-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180' />
+              <ChevronDown className={`size-4 transition-transform duration-200 ${megaOpen ? "rotate-180" : ""}`} />
             </Link>
-
-            <div className='invisible absolute left-1/2 top-full z-50 w-[600px] -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100'>
-              <div className='overflow-hidden rounded-2xl border border-white/15 bg-[#0B1626]/95 shadow-2xl shadow-black/40 backdrop-blur-xl'>
-                <ul className='grid grid-cols-2 gap-1 p-3'>
-                  {SERVICES.map(({ slug, title, summary, icon: Icon }) => {
-                    const active = pathname === serviceHref(slug);
-                    return (
-                      <li key={slug}>
-                        <Link
-                          href={serviceHref(slug)}
-                          onClick={blurActive}
-                          className={`flex items-start gap-3 rounded-xl p-3 transition-colors duration-150 hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none ${
-                            active ? "bg-white/10" : ""
-                          }`}
-                        >
-                          <span className='flex size-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0b7fd1] to-[#12a4e0] text-white shadow-md shadow-cyan-500/20'>
-                            <Icon className='size-5' strokeWidth={1.75} />
-                          </span>
-                          <span>
-                            <span className='block text-sm font-semibold text-white'>{title}</span>
-                            <span className='mt-0.5 block text-xs leading-snug text-white/55 line-clamp-2'>{summary}</span>
-                          </span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-                </ul>
-                <Link
-                  href='/services'
-                  onClick={blurActive}
-                  className='flex items-center justify-between border-t border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-sky-300 transition-colors hover:text-white'
-                >
-                  View all services
-                  <ArrowRight className='size-4' />
-                </Link>
-              </div>
-            </div>
           </li>
 
           {NAV_LINKS.slice(1).map(({ label, href }) => (
@@ -131,7 +153,7 @@ export default function NavBar() {
           <Link
             href={phoneLink}
             aria-label={`Call us at ${phoneNumberDisplay}`}
-            className='flex items-center justify-center gap-2 text-white font-medium shadow-md transition-all duration-200
+            className='pulse-ring flex items-center justify-center gap-2 text-white font-medium shadow-md transition-all duration-200
                        w-10 h-10 rounded-full bg-sky-600 hover:bg-sky-500 hover:scale-105 active:scale-95
                        sm:w-auto sm:h-11 sm:px-5 sm:rounded-xl sm:bg-sky-600 sm:hover:bg-sky-500 sm:border sm:border-sky-500/40
                        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500'
@@ -147,7 +169,7 @@ export default function NavBar() {
             href={whatsappUrl()}
             target='_blank'
             rel='noopener noreferrer'
-            className='bg-[#25D366] hover:bg-[#20ba5a] hover:scale-105 active:scale-95 text-white font-medium shadow-md transition-all duration-200 group
+            className='pulse-ring pulse-ring-green bg-[#25D366] hover:bg-[#20ba5a] hover:scale-105 active:scale-95 text-white font-medium shadow-md transition-all duration-200 group
                        flex items-center justify-center
                        w-10 h-10 p-0 rounded-full
                        sm:w-auto sm:h-11 sm:px-6 sm:rounded-xl
@@ -188,6 +210,122 @@ export default function NavBar() {
           </button>
         </div>
       </nav>
+
+      {/* ── Services mega menu (desktop) ─────────────────────────────── */}
+      <div
+        id='services-mega'
+        onMouseEnter={openMega}
+        onMouseLeave={closeMegaSoon}
+        onFocus={openMega}
+        onBlur={leaveOnBlur}
+        onKeyDown={(e) => e.key === "Escape" && closeMega()}
+        className={`absolute inset-x-0 top-full hidden xl:block transition-all duration-300 ease-out motion-reduce:transition-none ${
+          megaOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+        }`}
+      >
+        <div className='border-y border-white/10 bg-[#0B1626]/[0.97] shadow-2xl shadow-black/40 backdrop-blur-xl'>
+          <div className='mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_380px] gap-10 px-8 pb-6 pt-8'>
+            {/* Service list */}
+            <ul className='grid grid-cols-2 auto-rows-fr gap-3'>
+              {SERVICES.map(({ slug, title, tagline, icon: Icon }, i) => {
+                const on = preview === i;
+                return (
+                  <li key={slug}>
+                    <Link
+                      href={serviceHref(slug)}
+                      onClick={closeMega}
+                      onMouseEnter={() => setPreview(i)}
+                      onFocus={() => setPreview(i)}
+                      tabIndex={megaOpen ? 0 : -1}
+                      className={`group flex h-full items-center gap-4 rounded-2xl border p-5 transition-colors duration-200 focus-visible:outline-none ${
+                        on ? "border-white/15 bg-white/10" : "border-white/5 bg-white/[0.02] hover:bg-white/5"
+                      }`}
+                    >
+                      <span
+                        className={`flex size-12 shrink-0 items-center justify-center rounded-2xl transition-all duration-300 ${
+                          on
+                            ? "rotate-[-6deg] bg-gradient-to-br from-[#0b7fd1] to-[#12a4e0] text-white shadow-lg shadow-cyan-500/30"
+                            : "bg-white/5 text-sky-300"
+                        }`}
+                      >
+                        <Icon className='size-5' strokeWidth={1.75} />
+                      </span>
+                      <span className='min-w-0 flex-1'>
+                        <span className='block text-[15px] font-semibold text-white'>{title}</span>
+                        <span className='mt-0.5 block truncate text-[13px] text-white/55'>{tagline}</span>
+                      </span>
+                      <span className={`text-sm font-bold tabular-nums transition-colors ${on ? "text-sky-300" : "text-white/35"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {/* Live preview of the hovered service page */}
+            <Link
+              href={serviceHref(SERVICES[preview].slug)}
+              onClick={closeMega}
+              tabIndex={megaOpen ? 0 : -1}
+              className='group relative flex flex-col overflow-hidden rounded-3xl bg-[#063353] shadow-xl shadow-black/30 ring-1 ring-white/10'
+            >
+              <div className='relative h-48 overflow-hidden'>
+                {SERVICES.map((s, i) => (
+                  <Image
+                    key={s.slug}
+                    src={s.hero.src}
+                    alt=''
+                    fill
+                    sizes='380px'
+                    className={`object-cover transition-all duration-500 ease-out group-hover:scale-105 ${
+                      preview === i ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                ))}
+                <div className='absolute inset-0 bg-gradient-to-t from-[#063353] via-[#063353]/20 to-transparent' />
+              </div>
+              <div key={preview} className='mega-fade relative flex flex-1 flex-col px-7 pb-7 pt-2'>
+                <p className='text-xs font-bold uppercase tracking-[0.2em] text-sky-300'>
+                  Service {String(preview + 1).padStart(2, "0")} of {String(SERVICES.length).padStart(2, "0")}
+                </p>
+                <p className='mt-2 text-2xl font-bold leading-tight text-white'>{SERVICES[preview].title}</p>
+                <p className='mt-3 line-clamp-3 min-h-[4.25rem] text-sm leading-relaxed text-white/70'>{SERVICES[preview].summary}</p>
+                <span className='mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-sky-300 transition-colors group-hover:text-white'>
+                  View service
+                  <ArrowRight className='size-4 transition-transform group-hover:translate-x-1' />
+                </span>
+              </div>
+            </Link>
+          </div>
+
+          {/* Bottom strip */}
+          <div className='mx-auto flex max-w-7xl items-center justify-between gap-6 border-t border-white/10 px-8 py-4'>
+            <p className='text-sm text-white/60'>Not sure which service you need? Message us and we&apos;ll talk it through.</p>
+            <div className='flex items-center gap-6 text-sm font-semibold'>
+              <Link
+                href={whatsappUrl()}
+                target='_blank'
+                rel='noopener noreferrer'
+                tabIndex={megaOpen ? 0 : -1}
+                className='flex items-center gap-2 text-white/85 transition-colors hover:text-[#25D366]'
+              >
+                <Image src='/whatsapp_icon.png' alt='' width={32} height={32} className='size-8' />
+                WhatsApp us
+              </Link>
+              <Link
+                href='/services'
+                onClick={closeMega}
+                tabIndex={megaOpen ? 0 : -1}
+                className='flex items-center gap-2 text-sky-300 transition-colors hover:text-white'
+              >
+                All services
+                <ArrowRight className='size-4' />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* Mobile / tablet menu */}
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
